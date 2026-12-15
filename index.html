@@ -558,8 +558,14 @@ const DATA = {"books":[{"id":14,"name":"나의 보물 레시피","short":"보물
       wrap.className = "chips";
       MAJOR_MINORS[m].forEach(function(x){
         wrap.appendChild(chip(x.minor, MINOR_COUNT[x.base] || 0, !!state.minors[x.base], function(){
-          if (state.minors[x.base]) delete state.minors[x.base];
-          else state.minors[x.base] = true;
+          if (state.minors[x.base]){
+            delete state.minors[x.base];
+          } else {
+            if (majorAllOn()){
+              MAJORS.forEach(function(mm){ state.majors[mm] = (mm === m); });
+            }
+            state.minors[x.base] = true;
+          }
           renderMajors(); renderMinors(); apply();
         }, "minor"));
       });
@@ -587,9 +593,8 @@ const DATA = {"books":[{"id":14,"name":"나의 보물 레시피","short":"보물
       var r = RECIPES[i];
       if (state.fav && !FAVS[favKey(r)]) continue;
       if (anyBook && !bookOn[r.book]) continue;
-      var only = minorByMajor[r.major];
-      if (only){
-        if (!only[r.base]) continue;
+      if (minorKeys.length){
+        if (!state.minors[r.base]) continue;
       } else if (!state.majors[r.major]){
         continue;
       }
