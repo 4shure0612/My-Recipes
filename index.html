@@ -496,9 +496,9 @@ const DATA = {"books":[{"id":14,"name":"나의 보물 레시피","short":"보물
       renderBooks(); apply();
     }));
     BOOKS.forEach(function(b, i){
-      elBook.appendChild(chip(b.short, DATA.counts[i], !!state.books[i], function(){
-        var allOn = bookSelectedCount() === BOOKS.length;
-        if (allOn){                       // 전체 → 이 책만
+      elBook.appendChild(chip(b.short, DATA.counts[i], !allOn && !!state.books[i], function(){
+        var allOnNow = bookSelectedCount() === BOOKS.length;
+        if (allOnNow){                       // 전체 → 이 책만
           BOOKS.forEach(function(bb, j){ state.books[j] = (j === i); });
         } else {
           state.books[i] = !state.books[i];
@@ -524,7 +524,7 @@ const DATA = {"books":[{"id":14,"name":"나의 보물 레시피","short":"보물
     }));
     var allOn2 = majorAllOn();
     MAJORS.forEach(function(m){
-      elMajor.appendChild(chip(m, MAJOR_COUNT[m] || 0, !!state.majors[m], function(){
+      elMajor.appendChild(chip(m, MAJOR_COUNT[m] || 0, !allOn2 && !!state.majors[m], function(){
         if (allOn2){                        // 전체 → 이 대분류만
           MAJORS.forEach(function(x){
             state.majors[x] = (x === m);
